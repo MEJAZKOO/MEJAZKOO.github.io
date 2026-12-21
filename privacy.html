@@ -22,10 +22,10 @@
 <body>
   <main class="wrap">
     <h1>Horde Hopper — Privacy Policy</h1>
-    <p class="meta">Last updated: 2026-12-20 &middot; Version 0.9.0 &middot; Developer / Publisher: Ly Hoang Xuan Vinh</p>
+    <p class="meta">Last updated: 2026-12-21 &middot; Version 0.9.0 &middot; Developer / Publisher: Ly Hoang Xuan Vinh</p>
 
     <article class="card">
-      <p><strong>Horde Hopper</strong> (<code>com.aigamestudio.hordehopper</code>) does not require an account and does not operate a developer-owned server. Your game progress and settings stay on your device. To keep the game free to play, this version includes <strong>third-party advertising (Google AdMob)</strong> and <strong>optional in-app purchases (Apple App Store)</strong>.</p>
+      <p><strong>Horde Hopper</strong> (<code>com.aigamestudio.hordehopper</code>) does not require an account and does not operate a developer-owned server. Your game progress and settings stay on your device (with optional Apple iCloud Key-Value backup tied to your Apple ID). To keep the game free to play and reliable, this version includes <strong>Google AdMob</strong>, <strong>Google Firebase</strong> (Analytics, Crashlytics, and Remote Config), and <strong>optional in-app purchases (Apple App Store)</strong>.</p>
 
       <h2>1. Information Stored on Your Device</h2>
       <p>Stored locally inside the app&rsquo;s private storage (removed when you uninstall the app):</p>
@@ -34,7 +34,19 @@
         <li>Preferences: audio volumes, haptics, screen shake, effects level, and ad-frequency counters.</li>
         <li>Purchase state: unlocked entitlements (e.g., Remove Ads, bundles) and processed transaction identifiers used locally to avoid duplicate grants.</li>
       </ul>
-      <p>We do <strong>not</strong> run user accounts, logins, cloud save, or our own analytics/crash servers.</p>
+      <p>We do <strong>not</strong> run user accounts, logins, or our own game servers.</p>
+
+      <h2>1b. iCloud Save (Apple)</h2>
+      <p>On iOS devices signed into iCloud, Horde Hopper may mirror your game progress and purchase entitlements to <strong>Apple iCloud Key-Value Storage</strong> tied to your Apple ID so progress stays available if you reinstall or switch devices. This is managed by Apple under <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple&rsquo;s Privacy Policy</a>.</p>
+
+      <h2>1c. Analytics, Crash Reporting &amp; Remote Config (Google Firebase)</h2>
+      <p>We use <strong>Google Firebase</strong> (Google LLC) for:</p>
+      <ul>
+        <li><strong>Analytics:</strong> basic anonymous gameplay and monetization events (e.g., run started/ended, day reached, revive used, level-up ad used, shop opened, SKU purchased) to improve balance and retention.</li>
+        <li><strong>Crashlytics:</strong> crash logs, device model, OS version, and app state diagnostics to detect and fix bugs.</li>
+        <li><strong>Remote Config:</strong> downloading non-personal game balance parameters (such as currency/pricing tuning).</li>
+      </ul>
+      <p>Firebase data is processed under <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Privacy and Security</a>.</p>
 
       <h2>2. Advertising (Google AdMob &amp; UMP)</h2>
       <p>Horde Hopper displays:</p>
