@@ -3,23 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Horde Hopper — 3D Parkour Survival Roguelite for iOS (iPhone &amp; iPad)</title>
-  <meta name="description" content="JUMP. SHOOT. SURVIVE. Horde Hopper is a fast-paced 3D vertical parkour survival roguelite for iPhone and iPad. One-thumb auto-jump &amp; auto-shoot, 300+ monsters, wild weapon evolutions, 4 worlds, 119 MB free download." />
+  <title>Mejazkoo Games — Solo iOS Indie Games (Horde Hopper &amp; Lava Road)</title>
+  <meta name="description" content="Mejazkoo Games builds fast, lightweight, one-thumb iOS action games with zero forced ads during combat: Horde Hopper (Live on App Store) and Lava Road (Coming Soon)." />
   <meta name="apple-itunes-app" content="app-id=6849490033" />
-  <link rel="icon" type="image/png" href="./assets/icon.png" />
-
-  <!-- Open Graph / Social Sharing -->
+  <link rel="icon" type="image/png" href="./assets/mejazkoo_avatar.png" />
+  <link rel="canonical" href="https://mejazkoo.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Horde Hopper — 3D Parkour Survival Roguelite (iOS)" />
-  <meta property="og:description" content="JUMP. SHOOT. SURVIVE. Auto-parkour across towering 3D block arenas while fighting waves of 300+ monsters. Free on iOS (119 MB), zero mid-combat ads." />
-  <meta property="og:image" content="https://mejazkoo.github.io/assets/icon.png" />
+  <meta property="og:title" content="Mejazkoo Games — Solo iOS Indie Games" />
+  <meta property="og:description" content="Play Horde Hopper (3D Vertical Parkour Survivor, Free on iOS) and explore Lava Road (Cannon Army vs Demon Bosses, Coming Soon)." />
+  <meta property="og:image" content="https://mejazkoo.github.io/assets/mejazkoo_og.png" />
   <meta property="og:url" content="https://mejazkoo.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@HordeHopperGame" />
-  <meta name="twitter:title" content="Horde Hopper — 3D Parkour Survival Roguelite for iOS" />
-  <meta name="twitter:description" content="One-thumb 3D vertical parkour survivor roguelite. 119 MB, zero ads during combat. Free on App Store." />
-
-  <!-- Structured SEO Data for Google Search (disambiguates Horde Hopper iOS) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,238 +32,386 @@
     "image": "https://mejazkoo.github.io/assets/icon.png"
   }
   </script>
-
   <style>
     :root {
-      --bg: #140c29; --bg2: #1f1340; --card: #271950; --line: #432f7d;
-      --gold: #ffc83d; --cyan: #38e8ff; --text: #f7f4ff; --muted: #c2b7e6;
+      --bg: #070b16;
+      --bg2: #0d1426;
+      --panel: rgba(17, 25, 45, 0.84);
+      --line: rgba(148, 163, 184, 0.16);
+      --cyan: #38bdf8;
+      --cyan-deep: #0284c7;
+      --gold: #fbbf24;
+      --amber: #f59e0b;
+      --green: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #2c1860 0%, var(--bg) 52%);
-      color: var(--text); line-height: 1.6;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(900px 540px at 14% 0%, rgba(56, 189, 248, 0.14), transparent 62%),
+        radial-gradient(900px 540px at 88% 0%, rgba(245, 158, 11, 0.13), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 72px; }
-    nav {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 10px 0 28px; flex-wrap: wrap;
-    }
-    .nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; color: var(--gold); text-decoration: none; }
-    .nav-brand img { width: 42px; height: 42px; border-radius: 11px; border: 2px solid var(--cyan); }
-    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
-    .nav-links a:hover { color: var(--gold); }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    .hero {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
-      background: linear-gradient(135deg, rgba(44,26,96,0.72), rgba(24,13,52,0.9));
-      border: 1px solid var(--line); border-radius: 26px; padding: 38px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    /* Top Nav */
+    header.nav-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 22, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 24px; } }
-    .pill {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: rgba(56,232,255,0.12); border: 1px solid var(--cyan);
-      color: var(--cyan); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em;
-      text-transform: uppercase; margin-bottom: 14px;
+    .wrap.nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 20px; flex-wrap: wrap;
     }
-    h1 { margin: 0 0 10px; font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.06; color: #fff; }
-    h1 span { color: var(--gold); }
-    .tagline { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.1em; color: var(--cyan); margin: 0 0 14px; }
-    .lead { color: var(--muted); font-size: 1.03rem; margin: 0 0 22px; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--text); font-weight: 900; font-size: 1.12rem; letter-spacing: 0.04em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; display: block; border: 1.5px solid rgba(56,189,248,0.45); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { color: #cbd5e1; font-weight: 600; font-size: 0.94rem; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    /* Studio Hero */
+    .studio-hero { padding: 48px 0 28px; text-align: center; }
+    .studio-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: #bae6fd; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .studio-hero h1 {
+      margin: 16px auto 12px;
+      font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+      font-weight: 900; letter-spacing: -0.02em; line-height: 1.08;
+      max-width: 18ch;
+    }
+    .studio-hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .studio-hero p.lead {
+      margin: 0 auto; max-width: 58ch; color: var(--muted); font-size: 1.06rem;
+    }
+
+    /* Two Flagship Game Cards */
+    .games-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px; margin: 32px 0 28px;
+    }
+    .game-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .game-card:hover { transform: translateY(-3px); }
+    .game-card.hh { border-color: rgba(56, 189, 248, 0.35); }
+    .game-card.lr { border-color: rgba(245, 158, 11, 0.38); }
+    .card-cover {
+      position: relative; height: 220px; overflow: hidden; background: #0b1120;
+    }
+    .card-cover img.bg-art {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.86);
+    }
+    .card-cover::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,22,0.12) 0%, rgba(13,20,38,0.95) 100%);
+    }
+    .badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .badge.live { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.55); }
+    .badge.soon { background: rgba(245, 158, 11, 0.24); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.55); }
+
+    .card-body { padding: 0 24px 24px; margin-top: -42px; position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
+    .card-head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px; }
+    .card-head img.app-icon {
+      width: 78px; height: 78px; border-radius: 18px; display: block;
+      border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+      background: #0f172a;
+    }
+    .card-head h2 { margin: 0; font-size: 1.55rem; font-weight: 900; line-height: 1.1; }
+    .card-head .genre { color: var(--muted); font-size: 0.88rem; font-weight: 600; margin-top: 3px; }
+    .card-desc { color: #cbd5e1; font-size: 0.96rem; margin: 0 0 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; color: #cbd5e1; font-weight: 600;
+    }
+    .card-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
-      border-radius: 14px; font-weight: 800; text-decoration: none; font-size: 0.98rem;
-      background: var(--gold); color: #160c30; transition: transform 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 0.94rem;
+      cursor: pointer; border: none; text-decoration: none; text-align: center;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn.sec { background: transparent; color: var(--cyan); border: 1.5px solid var(--cyan); }
-    .btn.ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--line); }
-    .meta-strip { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; color: var(--muted); font-size: 0.86rem; }
-    .meta-strip strong { color: #fff; }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn-cyan { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; flex: 1; min-width: 190px; }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #ea580c); color: #1f0a02; flex: 1; min-width: 190px; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--line); }
 
-    .hero-visual { text-align: center; }
-    .hero-icon-card {
-      display: inline-block; padding: 16px; border-radius: 26px;
-      background: rgba(18,10,40,0.8); border: 2px solid var(--line);
+    /* Social Bio Strip */
+    .social-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      padding: 18px 20px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--line);
+      margin-bottom: 52px;
     }
-    .hero-icon-card img { width: 100%; max-width: 280px; border-radius: 20px; display: block; }
-    .social-row { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .social-pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      background: var(--bg2); border: 1px solid var(--line); color: var(--text); text-decoration: none;
+    .social-strip a {
+      padding: 8px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      color: #e2e8f0; font-size: 0.88rem; font-weight: 700;
     }
-    .social-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .social-strip a:hover { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.45); color: #fff; text-decoration: none; }
 
-    section { margin-top: 44px; }
-    h2 { font-size: 1.55rem; color: var(--gold); margin: 0 0 18px; }
-    .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+    /* Horde Hopper Deep Dive Section (keeps App Store Support URL rich) */
+    section.showcase {
+      padding: 44px 0 12px;
+      border-top: 1px solid var(--line);
     }
-    .card h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-head h2 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 900; }
+    .sec-head p { margin: 4px 0 0; color: var(--muted); }
 
-    .shots {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px;
+    .trailer-grid {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: center; margin-bottom: 28px;
     }
-    .shots img {
-      width: 100%; border-radius: 16px; border: 1px solid var(--line);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: block;
+    .yt-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(56,189,248,0.35); background: #000;
+    }
+    .yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .feat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .feat-list li {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid var(--line);
+      border-radius: 14px; padding: 13px 16px; font-size: 0.94rem; color: #cbd5e1;
+    }
+    .feat-list strong { color: #fff; display: block; margin-bottom: 2px; }
+
+    .shots-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;
+    }
+    .shots-grid img {
+      width: 100%; height: auto; display: block; border-radius: 12px;
+      border: 1px solid var(--line);
     }
 
-    .support-grid ul { padding-left: 18px; margin: 0; color: var(--muted); }
-    .support-grid li { margin-bottom: 8px; }
+    .support-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 48px; }
+    .support-grid h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .support-grid p, .support-grid li { color: #cbd5e1; font-size: 0.96rem; }
+    .support-grid p { margin: 0 0 10px; }
+    .support-grid ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
     .support-grid strong { color: #fff; }
-    a { color: var(--cyan); }
+    section[id] { scroll-margin-top: 76px; }
+
     footer {
-      margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      color: var(--muted); font-size: 0.88rem;
+      margin-top: 56px; border-top: 1px solid var(--line);
+      padding: 24px 0 42px; color: var(--muted); font-size: 0.9rem;
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links a { color: #cbd5e1; }
+
+    @media (max-width: 860px) {
+      .games-grid, .trailer-grid, .support-grid { grid-template-columns: 1fr; }
+      .shots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .btn-cyan, .btn-gold { flex: 1 1 100%; }
+      .card-actions .btn-ghost { flex: 1; }
+      header.nav-bar { position: static; }
+      .wrap.nav-inner { gap: 8px; padding: 12px 20px; }
+      .nav-links { gap: 4px 13px; }
+      .nav-links a { font-size: 0.82rem; padding: 5px 0; }
+      section[id] { scroll-margin-top: 12px; }
+      .card-body { padding: 0 18px 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <a class="nav-brand" href="./">
-        <img src="./assets/icon.png" alt="Horde Hopper App Icon" />
-        HORDE HOPPER
+  <header class="nav-bar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <img src="./assets/mejazkoo_avatar.png" alt="Mejazkoo Games logo" />
+        <span>MEJAZKOO GAMES</span>
       </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
+      <nav class="nav-links">
+        <a href="#horde-hopper">Horde Hopper</a>
+        <a href="./lavaroad.html">Lava Road</a>
         <a href="./presskit.html">Press Kit</a>
-        <a href="#support">Support &amp; FAQ</a>
+        <a href="#support">Support</a>
         <a href="./privacy.html">Privacy</a>
-      </div>
-    </nav>
+      </nav>
+    </div>
+  </header>
 
-    <header class="hero">
-      <div>
-        <div class="pill">Free on iPhone &amp; iPad · 119 MB</div>
-        <h1>Horde Hopper<br /><span>3D Parkour Survivor</span></h1>
-        <p class="tagline">JUMP. SHOOT. SURVIVE.</p>
-        <p class="lead">
-          Every survivor roguelite traps you on a flat floor. Horde Hopper takes the fight vertical — drag with one thumb to auto-parkour across towering 3D block arenas while auto-firing at relentless waves of 300+ monsters.
-        </p>
-        <div class="cta-row">
-          <a class="btn" href="https://apps.apple.com/app/apple-store/id6849490033?ct=web_hero&amp;mt=8" target="_blank" rel="noopener">
-             Download Free on App Store
-          </a>
-          <a class="btn sec" href="./presskit.html">Press Kit &amp; Media</a>
-        </div>
-        <div class="meta-strip">
-          <span><strong>One-Thumb</strong> Portrait Play</span>
-          <span><strong>4</strong> 3D Worlds</span>
-          <span><strong>0</strong> Ads Mid-Combat</span>
-          <span><strong>Solo Indie</strong> Dev</span>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-icon-card">
-          <img src="./assets/icon.png" alt="Horde Hopper Hero leaping over monster horde" />
-        </div>
-        <div class="social-row">
-          <a class="social-pill" href="https://youtube.com/@hordehoppergame" target="_blank" rel="noopener">YouTube Shorts</a>
-          <a class="social-pill" href="https://www.tiktok.com/@hordehoppergame" target="_blank" rel="noopener">TikTok</a>
-          <a class="social-pill" href="https://www.instagram.com/hordehoppergame/" target="_blank" rel="noopener">Instagram</a>
-          <a class="social-pill" href="https://x.com/HordeHopperGame" target="_blank" rel="noopener">X / Twitter</a>
-        </div>
-      </div>
-    </header>
-
-    <section id="features">
-      <h2>Why Horde Hopper Hits Different</h2>
-      <div class="grid4">
-        <div class="card">
-          <h3>Vertical 3D Parkour</h3>
-          <p>You hop 2 blocks at a time while monsters climb 1. Route high ground, launch off jump pads, and trigger explosive barrels on swarms below.</p>
-        </div>
-        <div class="card">
-          <h3>Wild Weapon Evolutions</h3>
-          <p>Level up mid-run and fuse weapons into devastating super-forms: Blast Cannon, Arc Sniper, Cluster Launcher, and Horde Shredder.</p>
-        </div>
-        <div class="card">
-          <h3>4 Worlds &amp; Giant Bosses</h3>
-          <p>Conquer Rooftop City, Industrial Zone, Sky Fortress, and Cyber Arena — face Plaza Warden, Foundry Tyrant, and Core Overlord.</p>
-        </div>
-        <div class="card">
-          <h3>Fair Indie Monetization</h3>
-          <p>All 4 worlds and weapons unlock through gameplay. Zero ads during combat, ever. Lightweight 119 MB install + $2.99 Remove Ads.</p>
-        </div>
-      </div>
+  <main class="wrap">
+    <section class="studio-hero">
+      <span class="studio-pill">Solo iOS Indie Studio</span>
+      <h1>Fast, One-Thumb <span>iOS Action Games</span></h1>
+      <p class="lead">Handcrafted by solo indie developer Vinh Ly — lightweight downloads and zero forced ads during combat.</p>
     </section>
 
-    <section id="screenshots">
-      <h2>Real Gameplay Screenshots</h2>
-      <div class="shots">
-        <img src="./assets/shots/1_parkour.png" alt="Horde Hopper 3D Parkour Gameplay" loading="lazy" />
-        <img src="./assets/shots/2_horde.png" alt="Horde Hopper Massive Monster Horde" loading="lazy" />
-        <img src="./assets/shots/3_boss.png" alt="Horde Hopper Giant Boss Fight" loading="lazy" />
-        <img src="./assets/shots/4_upgrade.png" alt="Horde Hopper Roguelite Upgrades" loading="lazy" />
-        <img src="./assets/shots/5_worlds.png" alt="Horde Hopper 4 3D Worlds" loading="lazy" />
-        <img src="./assets/shots/6_heroes.png" alt="Horde Hopper Unlockable Heroes" loading="lazy" />
-      </div>
-    </section>
-
-    <section id="lava-road">
-      <div class="card" style="display:flex; align-items:center; flex-wrap:wrap; gap:18px;">
-        <img src="./assets/lava_icon.png" alt="" width="84" height="84" style="border-radius:18px; display:block;" />
-        <div style="flex:1 1 260px;">
-          <h3 style="font-size:1.25rem;">Next game: Lava Road</h3>
-          <p>One cannon, a golden army and a giant titan against the demon horde. Coming soon to iPhone and iPad.</p>
+    <section class="games-grid" aria-label="Mejazkoo Games Catalog">
+      <!-- Game 1: Horde Hopper -->
+      <article class="game-card hh">
+        <div class="card-cover">
+          <span class="badge live">Live on App Store</span>
+          <img class="bg-art" src="./assets/hh_hero.jpg" alt="Horde Hopper 3D vertical parkour gameplay" />
         </div>
-        <a class="btn ghost" href="./lavaroad.html">See Lava Road</a>
-      </div>
-    </section>
-
-    <section id="press">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-        <div>
-          <h2 style="margin-bottom:6px;">Press, YouTubers &amp; Mobile Reviewers</h2>
-          <p class="muted" style="margin:0;">Covering indie iOS roguelites? Grab our 1080p 60 FPS gameplay clips, high-res icons, screenshots &amp; request a free Remove Ads promo code.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn" href="./presskit.html">Open Press Kit</a>
-          <a class="btn ghost" href="mailto:lyvinh2710@gmail.com?subject=Horde%20Hopper%20Press%20%2F%20Review%20Inquiry">Request Promo Code</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="support" class="support-grid">
-      <h2>Support &amp; FAQ</h2>
-      <div class="grid2">
-        <div class="card">
-          <h3>Need Help or Have Feedback?</h3>
-          <p style="margin-bottom:12px;">If you run into a bug, have a question about an in-app purchase (including restoring purchases), or want to suggest a new weapon or hero, email the solo developer directly:</p>
-          <p><strong>Developer / Publisher:</strong> Ly Hoang Xuan Vinh<br />
-             <strong>Email:</strong> <a href="mailto:lyvinh2710@gmail.com">lyvinh2710@gmail.com</a></p>
-          <p style="margin-top:10px; font-size:0.86rem;">Please include your device model, iOS version, and app version (shown in Settings).</p>
-          <div class="cta-row" style="margin-top:14px;">
-            <a class="btn" href="mailto:lyvinh2710@gmail.com">Email Support</a>
-            <a class="btn ghost" href="./privacy.html">Privacy Policy</a>
+        <div class="card-body">
+          <div class="card-head">
+            <img class="app-icon" src="./assets/icon.png" alt="Horde Hopper app icon" />
+            <div>
+              <h2>Horde Hopper</h2>
+              <div class="genre">3D Parkour Survivor Roguelite • iOS</div>
+            </div>
+          </div>
+          <p class="card-desc">Auto-hop 2 blocks up 3D rooftops while 300+ monsters climb 1 block behind you. Evolve weapons mid-run, battle giant bosses, and compete in Daily Challenges.</p>
+          <div class="chips">
+            <span class="chip">119 MB</span>
+            <span class="chip">4 3D Worlds</span>
+            <span class="chip">iCloud Save</span>
+            <!-- After 1.0.0 is approved: <span class="chip">Game Center</span> -->
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-cyan" href="https://apps.apple.com/app/apple-store/id6849490033?ct=mejazkoo_hub&amp;mt=8" target="_blank" rel="noopener">Download FREE on iOS</a>
+            <a class="btn btn-ghost" href="#horde-hopper">Details</a>
           </div>
         </div>
-        <div class="card">
-          <h3>Quick FAQ</h3>
+      </article>
+
+      <!-- Game 2: Lava Road -->
+      <article class="game-card lr">
+        <div class="card-cover">
+          <span class="badge soon">Coming Soon to iOS</span>
+          <img class="bg-art" src="./assets/lava_hero.jpg" alt="Lava Road cannon army against demon bosses" />
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <img class="app-icon" src="./assets/lava_icon.png" alt="Lava Road app icon" />
+            <div>
+              <h2>Lava Road</h2>
+              <div class="genre">Cannon Army Action Arcade • iOS</div>
+            </div>
+          </div>
+          <p class="card-desc">Slide one cannon, send golden soldiers through multiplying gates, break the chains of a giant titan, and hold the lava road across 20 levels against demon bosses.</p>
+          <div class="chips">
+            <span class="chip">20 Levels</span>
+            <span class="chip">4 Giant Titans</span>
+            <span class="chip">24 Skins</span>
+            <span class="chip">One-Thumb Play</span>
+          </div>
+          <div class="card-actions">
+            <!-- After release: swap to https://apps.apple.com/app/id6853025900 -->
+            <a class="btn btn-gold" href="./lavaroad.html">Explore Lava Road →</a>
+            <a class="btn btn-ghost" href="./lavaroad-privacy.html">Privacy</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Single Bio Social Strip -->
+    <nav class="social-strip" aria-label="Mejazkoo Games Social Channels">
+      <a href="https://www.youtube.com/@hordehoppergame" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@hordehoppergame" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/hordehoppergame/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://x.com/HordeHopperGame" target="_blank" rel="noopener">X (Twitter)</a>
+      <a href="https://gameios.itch.io/horde-hopper" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://www.producthunt.com/posts/horde-hopper" target="_blank" rel="noopener">Product Hunt</a>
+    </nav>
+
+    <!-- Horde Hopper Detailed Showcase -->
+    <section id="horde-hopper" class="showcase">
+      <div class="sec-head">
+        <div>
+          <h2>Horde Hopper — Official Showcase</h2>
+          <p>JUMP. SHOOT. SURVIVE. Free on iPhone &amp; iPad (119 MB, zero ads mid-fight).</p>
+        </div>
+        <a class="btn btn-ghost" href="./presskit.html">Press Kit &amp; Media Zip</a>
+      </div>
+
+      <div class="trailer-grid">
+        <div class="yt-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/R3dyFA5eVG0" title="Horde Hopper Official iOS Gameplay Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <ul class="feat-list">
+          <li><strong>Vertical 3D Parkour Twist</strong>Steer with one thumb while your hero auto-hops 2 blocks up rooftops as 300+ monsters scramble 1 block behind you.</li>
+          <li><strong>Wild Weapon Evolutions</strong>Fuse weapons mid-run into Blast Cannon, Arc Sniper, Cluster Launcher, and Horde Shredder.</li>
+          <li><strong>4 Handcrafted Worlds &amp; Giant Bosses</strong>Rooftop City, Industrial Zone, Sky Fortress, and Cyber Arena — all unlockable through gameplay.</li>
+          <li><strong>Fair Play &amp; Lightweight</strong>Only 119 MB, zero forced ads during combat, and iCloud Save.</li>
+        </ul>
+      </div>
+
+      <div class="shots-grid">
+        <a href="./assets/shots/1_parkour.png"><img src="./assets/shots/1_parkour.png" alt="Horde Hopper 3D parkour rooftops" loading="lazy" /></a>
+        <a href="./assets/shots/2_horde.png"><img src="./assets/shots/2_horde.png" alt="Horde Hopper 300+ monster swarm" loading="lazy" /></a>
+        <a href="./assets/shots/3_boss.png"><img src="./assets/shots/3_boss.png" alt="Horde Hopper Foundry Tyrant boss" loading="lazy" /></a>
+        <a href="./assets/shots/4_upgrade.png"><img src="./assets/shots/4_upgrade.png" alt="Horde Hopper weapon evolutions" loading="lazy" /></a>
+        <a href="./assets/shots/5_worlds.png"><img src="./assets/shots/5_worlds.png" alt="Horde Hopper 4 worlds" loading="lazy" /></a>
+        <a href="./assets/shots/6_heroes.png"><img src="./assets/shots/6_heroes.png" alt="Horde Hopper heroes and skins" loading="lazy" /></a>
+      </div>
+    </section>
+
+    <!-- KEEP: https://mejazkoo.github.io/ is the support address of Horde Hopper in App Store Connect -->
+    <section id="support" class="showcase" style="margin-top:44px;">
+      <div class="sec-head"><div>
+        <h2>Support</h2>
+        <p>Write to the developer, or find a quick answer here.</p>
+      </div></div>
+      <div class="support-grid">
+        <div>
+          <h3>Contact</h3>
+          <p>A bug, a question about a purchase, or an idea? Write to <a href="mailto:lyvinh2710@gmail.com">lyvinh2710@gmail.com</a>. Please name the game, your device, the iOS version and the app version (shown in Settings).</p>
+          <p>Developer / Publisher: Ly Hoang Xuan Vinh</p>
+          <p><a href="./lavaroad-support.html">Support page of Lava Road</a></p>
+        </div>
+        <div>
+          <h3>Horde Hopper: quick answers</h3>
           <ul>
-            <li><strong>Restore Purchases:</strong> Open the in-game Store and tap <em>Restore Purchases</em> to re-unlock non-consumable items (such as Remove Ads or bundles) on your Apple ID.</li>
-            <li><strong>Remove Interstitial Ads:</strong> Purchasing <em>Remove Ads</em> or the <em>Starter Pack</em> permanently disables interstitial ads between runs.</li>
-            <li><strong>Tracking Preferences:</strong> On iOS, go to <em>Settings → Privacy &amp; Security → Tracking</em> to manage ad tracking permission for Horde Hopper at any time.</li>
-            <li><strong>Daily Challenge:</strong> Resets every 24 hours with one shared seed and twist for every player worldwide.</li>
+            <li><strong>Restore purchases:</strong> open the in-game Store and tap Restore Purchases. Remove Ads and bundles come back on the same Apple ID.</li>
+            <li><strong>Ads between runs:</strong> Remove Ads or the Starter Pack switches them off for good.</li>
+            <li><strong>Tracking permission:</strong> iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</li>
+            <li><strong>Daily Challenge:</strong> starts anew every 24 hours, the same for every player.</li>
           </ul>
         </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <span>&copy; 2026 Ly Hoang Xuan Vinh · Horde Hopper (iOS App ID 6849490033)</span>
-      <span><a href="./privacy.html">Privacy Policy</a> · <a href="./presskit.html">Press Kit</a> · <a href="mailto:lyvinh2710@gmail.com">Contact</a></span>
-    </footer>
-  </div>
+  <footer>
+    <div class="wrap foot-inner">
+      <span>&copy; 2026 Mejazkoo Games (Ly Hoang Xuan Vinh)</span>
+      <div class="foot-links">
+        <a href="./lavaroad.html">Lava Road</a>
+        <a href="./presskit.html">Press Kit</a>
+        <a href="./privacy.html">Horde Hopper Privacy</a>
+        <a href="./lavaroad-privacy.html">Lava Road Privacy</a>
+        <a href="#support">Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
