@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lava Road: cannon army against demon bosses, for iPhone and iPad</title>
+  <meta name="description" content="Slide one cannon, send gold soldiers through multiplying gates, free a giant titan and hold the lava road against demon bosses. 20 levels, played with one thumb. Coming soon to iPhone and iPad." />
+  <link rel="icon" type="image/png" href="./assets/lava_icon.png" />
+  <link rel="canonical" href="https://mejazkoo.github.io/lavaroad.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lava Road for iPhone and iPad" />
+  <meta property="og:description" content="One cannon, a golden army and a giant titan against the demon horde. Coming soon to the App Store." />
+  <meta property="og:image" content="https://mejazkoo.github.io/assets/lava_share.jpg" />
+  <meta property="og:url" content="https://mejazkoo.github.io/lavaroad.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #170a0c; --panel: #26110f; --line: #5a2a1c; --gold: #ffc23a; --ice: #5fe3f2; --text: #fff4e6; --muted: #dcb9a2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--gold); }
+    a:focus-visible, video:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+    h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 900; margin: 0 0 14px; }
+
+    .hero { position: relative; min-height: min(780px, 92vh); display: flex; flex-direction: column; overflow: hidden;
+      background: var(--bg) url("./assets/lava_hero.jpg") 100% 30% / max(82%, 1120px) auto no-repeat; }
+    .hero::before { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 18%, rgba(23,10,12,.78) 38%, rgba(23,10,12,0) 60%),
+                  linear-gradient(0deg, var(--bg) 0%, rgba(23,10,12,0) 26%); }
+    .hero > * { position: relative; width: 100%; }
+    nav.wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px 22px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-weight: 800; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; display: block; }
+    .links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .links a { color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 6px 0; }
+    .links a:hover { color: var(--gold); }
+    .pitch.wrap { margin-top: auto; margin-bottom: auto; padding-top: 30px; padding-bottom: 70px; }
+    .pitch > div { max-width: 460px; }
+    h1 { margin: 0 0 16px; font-size: clamp(3.2rem, 9vw, 5.6rem); font-weight: 900; font-style: italic; letter-spacing: -.03em; line-height: .92; color: var(--gold); text-shadow: 0 4px 0 #6b2208; }
+    .lead { font-size: 1.16rem; margin: 0 0 24px; }
+    .soon { display: inline-block; background: var(--gold); color: #2b1002; font-weight: 800; border-radius: 12px; padding: 13px 20px; }
+    .small { color: var(--muted); font-size: .93rem; margin: 14px 0 0; max-width: 330px; }
+
+    section { padding: 56px 0 0; }
+    .play { display: grid; grid-template-columns: 300px 1fr; gap: 28px 56px; align-items: center; }
+    .play video { width: 100%; max-width: 300px; aspect-ratio: 886 / 1920; border-radius: 30px; border: 6px solid #0c0506; background: #000; display: block; margin: 0 auto; }
+    .play dl { margin: 0; }
+    .play dt { font-weight: 800; font-size: 1.12rem; color: var(--gold); }
+    .play dd { margin: 2px 0 20px; color: var(--muted); max-width: 56ch; }
+
+    .shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .shots a { display: block; }
+    .shots img { width: 100%; height: auto; display: block; border-radius: 12px; }
+
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+    .facts h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .facts p { margin: 0; color: var(--muted); }
+    footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: .92rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 0; background-position: 38% 0; background-size: auto 470px; background-color: var(--bg); }
+      .hero::before { background: linear-gradient(180deg, rgba(23,10,12,.72) 0, rgba(23,10,12,0) 110px, rgba(23,10,12,0) 270px, var(--bg) 465px); }
+      .pitch.wrap { padding-top: 300px; padding-bottom: 0; }
+      .pitch > div { max-width: none; }
+      .play { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 6px; }
+      .shots a { scroll-snap-align: center; }
+      .facts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="wrap">
+      <a class="brand" href="#top" id="top"><img src="./assets/lava_icon.png" alt="" />Lava Road</a>
+      <div class="links">
+        <a href="#pictures">Pictures</a>
+        <a href="./lavaroad-support.html">Support</a>
+        <a href="./lavaroad-privacy.html">Privacy</a>
+        <a href="./">Horde Hopper</a>
+      </div>
+    </nav>
+    <div class="pitch wrap"><div>
+      <h1>Lava Road</h1>
+      <p class="lead">Thousands of demons are coming down the road. You have one cannon, a golden army and a titan in chains.</p>
+      <!-- After the release: <a class="soon" href="https://apps.apple.com/app/id6853025900">Get it on the App Store</a> and the apple-itunes-app meta tag -->
+      <span class="soon">Coming soon to the App Store</span>
+      <p class="small">Free for iPhone and iPad with iOS 15 or later. In-app purchases are optional.</p>
+    </div></div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="play">
+        <video controls muted playsinline preload="none" poster="./assets/lava_play.jpg" aria-label="Gameplay film of Lava Road, 26 seconds">
+          <source src="./assets/lava_play.mp4" type="video/mp4" />
+        </video>
+        <div>
+          <h2>One thumb moves the cannon</h2>
+          <dl>
+            <dt>Send soldiers through the gates</dt>
+            <dd>Every gate multiplies them. The strong ones overheat, so you have to keep moving.</dd>
+            <dt>Break the titan's chains</dt>
+            <dd>There are four titans, and each fights in its own way. They hold the giants while your army breaks through.</dd>
+            <dt>Watch the edges</dt>
+            <dd>Ambushes climb out of the lava. Bosses answer with hammers, meteors and beams that you have to dodge.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="pictures">
+      <h2>Pictures from the game</h2>
+      <div class="shots">
+        <a href="./assets/lava_1_horde.jpg"><img src="./assets/lava_1_horde.jpg" width="598" height="1300" loading="lazy" alt="The demon horde pushes through the gates towards the cannon" /></a>
+        <a href="./assets/lava_2_titan.jpg"><img src="./assets/lava_2_titan.jpg" width="598" height="1300" loading="lazy" alt="A golden titan fights a demon giant" /></a>
+        <a href="./assets/lava_3_boss.jpg"><img src="./assets/lava_3_boss.jpg" width="598" height="1300" loading="lazy" alt="The Lava Emperor faces the golden army" /></a>
+        <a href="./assets/lava_4_army.jpg"><img src="./assets/lava_4_army.jpg" width="598" height="1300" loading="lazy" alt="Soldiers multiply at the gates on three roads" /></a>
+        <a href="./assets/lava_5_worlds.jpg"><img src="./assets/lava_5_worlds.jpg" width="598" height="1300" loading="lazy" alt="Four different levels" /></a>
+        <a href="./assets/lava_6_skins.jpg"><img src="./assets/lava_6_skins.jpg" width="598" height="1300" loading="lazy" alt="Cannon skins, each with a power of its own" /></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>What is in the game</h2>
+      <div class="facts">
+        <div><h3>20 different levels</h3><p>Crossing roads, ice, moving gates and bridges over lava, up to the Lava Emperor. After that come Hard, Endless and a daily Boss challenge.</p></div>
+        <div><h3>Upgrades and rescue items</h3><p>Spend the gold you win on fire rate, titan strength and armour. Six items, such as bomb, freeze and shield, help in tight moments.</p></div>
+        <div><h3>24 skins with small powers</h3><p>For the cannon, the titan, the shots and the victory. Glacier slows the demons near you, Magma makes every 25th shot explode.</p></div>
+        <div><h3>Every level can be won without paying</h3><p>Lose three times and the level gets a little easier, and the game tells you so. Short ads can appear between battles; Remove Ads takes them away.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <span>&copy; 2026 Ly Hoang Xuan Vinh</span>
+    <span><a href="./lavaroad-support.html">Support</a> &middot; <a href="./lavaroad-privacy.html">Privacy policy</a> &middot; <a href="./">Horde Hopper</a></span>
+  </div></footer>
+</body>
+</html>
